@@ -9,6 +9,8 @@ from src.data_cleaning import (
 
 from src.data_validation import validate_columns, validate_data
 
+from src.database import create_db_engine, save_to_database
+
 # Original CSV files
 files = [
     "data/raw/detailed-monthly-region-tenancy-november-2026.csv",
@@ -21,6 +23,9 @@ def main():
     
     # 1. Load original CSV files
     datasets = load_all_csv(files)
+
+    # 2. Create PostgreSQL connection
+    engine = create_db_engine()
 
      # 2. Define processed folder
     processed_dir = Path("data/processed")
@@ -50,8 +55,18 @@ def main():
 
         df.to_csv(output_path, index=False)
 
+        # Save to PostgreSQL
+        if "region" in name:
+            table_name = "regional_rent_data"
+        else:
+            table_name = "tla_rent_data"
+
+        save_to_database(df, table_name, engine)
+
         print(f"Saved: {output_path}")
         print("Shape:", df.shape)
+
+    engine.dispose()
 
 
 
