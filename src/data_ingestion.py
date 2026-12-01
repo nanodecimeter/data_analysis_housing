@@ -28,7 +28,11 @@ def load_csv(file):
     if not os.path.exists(file):
         raise FileNotFoundError(file)
 
-    df = pd.read_csv(file)
+    df = pd.read_csv(
+    file,
+    keep_default_na=False,
+    na_values=[""]
+)
 
     if df.empty:
         raise ValueError("CSV file is empty")

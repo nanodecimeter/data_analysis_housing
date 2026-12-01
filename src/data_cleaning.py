@@ -2,7 +2,7 @@ import pandas as pd
 import numpy as np
 from src.data_ingestion import load_all_csv
 
-# standardise_columns = ["time_frame","location_id","location","lodged_bonds","active_bonds","closed_bonds","median_rent","geometric_mean_rent","upper_quartile_rent","lower_quartile_rent","log_std_dev_weekly_rent"]
+
 
 def standardise_columns(df):
 
@@ -53,6 +53,8 @@ def convert_data_types(df):
         errors="coerce"
     )
 
+    df["location"] = df["location"].astype("string")
+
     return df
 
 
@@ -67,21 +69,6 @@ def remove_duplicates(df):
 
     return df
 
-
-
-def validate_columns(df):
-
-    missing_columns = [
-        column for column in standardise_columns
-        if column not in df.columns
-    ]
-
-    if missing_columns:
-        raise ValueError(
-            f"Missing columns: {missing_columns}"
-        )
-
-    return True
 
 def clean_data(df):
 

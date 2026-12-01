@@ -7,6 +7,8 @@ from src.data_cleaning import (
     clean_data
 )
 
+from src.data_validation import validate_columns, validate_data
+
 # Original CSV files
 files = [
     "data/raw/detailed-monthly-region-tenancy-november-2026.csv",
@@ -34,10 +36,16 @@ def main():
         # 4. Standardise column names
         df = standardise_columns(df)
 
-        # 5. Clean data
+        # 5. Check required columns exist
+        validate_columns(df)
+
+        # 6. Clean data
         df = clean_data(df)
 
-        # 6. Save cleaned CSV
+        # 7. Perform final validation
+        validate_data(df)
+
+        # 8. Save cleaned CSV
         output_path = processed_dir / f"{name}_cleaned.csv"
 
         df.to_csv(output_path, index=False)
