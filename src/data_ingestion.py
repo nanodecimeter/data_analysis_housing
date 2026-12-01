@@ -55,18 +55,21 @@ def load_all_csv(files):
 
     return csv_files
 
-if __name__ == "__main__":
 
-    files = [
-        "data/raw/detailed-monthly-region-tenancy-november-2026.csv",
-        "data/raw/detailed-monthly-tla-tenancy-november-2026.csv"
-    ]
+# Testing data_ingestion funcionality
 
-    csv_files = load_all_csv(files)
+# if __name__ == "__main__":
 
-    for name, df in csv_files.items():
+#     files = [
+#         "data/raw/detailed-monthly-region-tenancy-november-2026.csv",
+#         "data/raw/detailed-monthly-tla-tenancy-november-2026.csv"
+#     ]
 
-        print(f"\nLoaded: {name}")
-        print("Shape:", df.shape)
-        print("Columns:", df.columns.tolist())
-        print(df.head())
+#     csv_files = load_all_csv(files)
+
+#     for name, df in csv_files.items():
+
+#         print(f"\nLoaded: {name}")
+#         print("Shape:", df.shape)
+#         print("Columns:", df.columns.tolist())
+#         print(df.head())

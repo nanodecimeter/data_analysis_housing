@@ -1,2 +1,6 @@
 # macOS
 .DS_Store
+test.txt
+# Python cache files
+__pycache__/
+*.py[cod]
