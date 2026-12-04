@@ -1,4 +1,3 @@
-
 pandas
 numpy
 sqlalchemy
@@ -7,4 +6,6 @@ python-dotenv
 matplotlib
 seaborn
 requests
-streamlit
+streamlit>=1.50
+plotly>=5.24
+pytest
