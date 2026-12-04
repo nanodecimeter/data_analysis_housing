@@ -64,6 +64,7 @@ def main():
         save_to_database(df, table_name, engine)
 
         print(f"Saved: {output_path}")
+        print(f"Table: {table_name}")
         print("Shape:", df.shape)
 
     engine.dispose()
